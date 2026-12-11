@@ -7,5 +7,6 @@ output "exam_api_url" {
 }
 
 output "exam_api_key" {
-  value = var.exam_api_key
+  value     = local.exam_secrets["exam_api_key"]
+  sensitive = true
 }

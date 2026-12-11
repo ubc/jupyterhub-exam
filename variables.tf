@@ -31,14 +31,13 @@ variable "chart_version" {
   default = "3.2.2-0.dev.git.6529.hd1841a98"
 }
 
-variable "proxy_secret_token" {
-  description = "Proxy.secretToken in Helm config"
-  default = "supersecrettoken"
+variable "vault_mount" {
+  description = "Vault KV v2 mount holding the exam's secrets"
+  default = "secret"
 }
 
-variable "lti_secret" {
-  description = "hub.config.LTI11Authenticator.consumers in Helm config"
-  default = "supersecretltisecret"
+variable "vault_secret_path" {
+  description = "Path of the exam's secret under vault_mount, e.g. jupyter/prod/exam-libr551. Keys: proxy_secret_token (proxy.secretToken), lti_secret (hub.config.LTI11Authenticator.consumers), exam_api_key (examapi.apiKey)"
 }
 
 variable "exam_image" {
@@ -47,10 +46,6 @@ variable "exam_image" {
 
 variable "exam_image_tag" {
   description = "exam image tag, singleuser.image.tag in Helm config"
-}
-
-variable "exam_api_key" {
-  description = "API key to access exam APIs, examapi.apiKey in Helm config"
 }
 
 variable "efs_handle" {
